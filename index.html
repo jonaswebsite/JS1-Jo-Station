@@ -6,6 +6,10 @@
 <style>
 :root{color-scheme:dark;--bg:#090b14;--panel:#131827;--line:#28334c;--blue:#36b9ff;--red:#ff405c;--purple:#a36bff}
 *{box-sizing:border-box}body{margin:0;font:16px system-ui,Arial;background:radial-gradient(ellipse at 50% 0,#1b2140 0,var(--bg) 60%);color:#f5f7ff;min-height:100vh}
+#boot{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(ellipse at center,#1a2340,#060810 70%);transition:opacity .55s,visibility .55s}
+#boot.done{opacity:0;visibility:hidden;pointer-events:none}.bootmark{font-size:clamp(72px,16vw,150px);font-weight:1000;letter-spacing:8px;line-height:1;background:linear-gradient(110deg,var(--red),var(--blue),var(--purple));color:transparent;background-clip:text;filter:drop-shadow(0 0 24px #477dff55);animation:glow 1.8s ease-in-out infinite alternate}
+.bootname{letter-spacing:5px;font-size:clamp(13px,2vw,20px);margin-top:18px;color:#dce7ff}.bootline{width:min(310px,70vw);height:5px;border-radius:10px;background:#202943;margin-top:38px;overflow:hidden}.bootline span{display:block;width:40%;height:100%;border-radius:10px;background:linear-gradient(90deg,var(--red),var(--blue),var(--purple));animation:load 1.7s ease-in-out forwards}.boottext{color:#8e9bb8;font-size:13px;margin-top:14px;letter-spacing:1px}.skip{position:absolute;bottom:28px;right:28px;background:#ffffff0b;border-color:#ffffff30;color:#aab7d0;font-size:12px}
+@keyframes load{from{width:0}to{width:100%}}@keyframes glow{from{filter:drop-shadow(0 0 10px #477dff22)}to{filter:drop-shadow(0 0 30px #477dff88)}}
 header{display:flex;justify-content:space-between;align-items:center;padding:20px 5%;border-bottom:1px solid #26304a}
 .logo{font-size:30px;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,var(--red),var(--blue),var(--purple));color:transparent;background-clip:text}
 button{border:1px solid #465574;background:#1a2235;color:white;padding:11px 17px;border-radius:12px;font-weight:700;cursor:pointer}button.primary{background:linear-gradient(100deg,#e82c54,#604cff);border:0}
@@ -14,6 +18,7 @@ main{max-width:1050px;margin:55px auto;padding:0 20px}.hero{text-align:center;pa
 .notice{margin:22px 0;padding:16px;border:1px solid #465574;border-radius:14px;background:#111827;color:#c8d3e8}footer{text-align:center;color:#76839e;padding:35px}
 </style></head>
 <body>
+<div id="boot" role="status" aria-label="JS1 startet"><div class="bootmark">JS1</div><div class="bootname">JO STATION 1</div><div class="bootline"><span></span></div><div class="boottext" id="boottext">System wird gestartet …</div><button class="skip" id="skip">Überspringen</button></div>
 <header><div class="logo">JS1</div><div><button id="account">Konto</button></div></header>
 <main><section class="hero"><div class="tag">NOVATECH PRESENTS</div><h1>Jo Station 1</h1><p>Deine Spiele. Deine Station. Dein Abenteuer.</p><button class="primary" onclick="document.querySelector('#games').scrollIntoView({behavior:'smooth'})">Los geht's</button></section>
 <div class="notice" id="status">JS1 wird eingerichtet. Anmeldung und persönliches Speichern werden als nächster Schritt verbunden.</div>
@@ -26,5 +31,7 @@ main{max-width:1050px;margin:55px auto;padding:0 20px}.hero{text-align:center;pa
 <article class="tile"><div class="emoji">✨</div><h2>Premium</h2><p>Weitere Möglichkeiten für JS1.</p></article>
 </section></main><footer>JS1 · Jo Station 1 · NOVATECH</footer>
 <script>
+const boot=document.getElementById('boot');function finishBoot(){boot.classList.add('done')}document.getElementById('skip').addEventListener('click',finishBoot);setTimeout(finishBoot,2300);
+const messages=['System wird gestartet …','Lade JoOS …','Bereite deine Station vor …'];let i=0;setInterval(()=>{if(!boot.classList.contains('done'))document.getElementById('boottext').textContent=messages[++i%messages.length]},650);
 document.getElementById('account').addEventListener('click',()=>alert('Die Konto-Anmeldung wird gerade mit Supabase verbunden.'));
 </script></body></html>
