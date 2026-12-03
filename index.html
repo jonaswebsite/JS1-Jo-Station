@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JS1 – Jo Station 1</title>
+<style>
+:root{color-scheme:dark;--bg:#090b14;--panel:#131827;--line:#28334c;--blue:#36b9ff;--red:#ff405c;--purple:#a36bff}
+*{box-sizing:border-box}body{margin:0;font:16px system-ui,Arial;background:radial-gradient(ellipse at 50% 0,#1b2140 0,var(--bg) 60%);color:#f5f7ff;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 5%;border-bottom:1px solid #26304a}
+.logo{font-size:30px;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,var(--red),var(--blue),var(--purple));color:transparent;background-clip:text}
+button{border:1px solid #465574;background:#1a2235;color:white;padding:11px 17px;border-radius:12px;font-weight:700;cursor:pointer}button.primary{background:linear-gradient(100deg,#e82c54,#604cff);border:0}
+main{max-width:1050px;margin:55px auto;padding:0 20px}.hero{text-align:center;padding:40px 10px 50px}.hero h1{font-size:clamp(38px,7vw,72px);margin:0 0 12px}.hero p{color:#b9c3d9;font-size:18px}.tag{color:var(--blue);font-weight:700;letter-spacing:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.tile{background:linear-gradient(145deg,#171e31,#101522);border:1px solid var(--line);border-radius:18px;padding:24px;min-height:150px}.tile .emoji{font-size:30px}.tile h2{margin:12px 0 5px;font-size:20px}.tile p{color:#aab5cd;margin:0;font-size:14px}
+.notice{margin:22px 0;padding:16px;border:1px solid #465574;border-radius:14px;background:#111827;color:#c8d3e8}footer{text-align:center;color:#76839e;padding:35px}
+</style></head>
+<body>
+<header><div class="logo">JS1</div><div><button id="account">Konto</button></div></header>
+<main><section class="hero"><div class="tag">NOVATECH PRESENTS</div><h1>Jo Station 1</h1><p>Deine Spiele. Deine Station. Dein Abenteuer.</p><button class="primary" onclick="document.querySelector('#games').scrollIntoView({behavior:'smooth'})">Los geht's</button></section>
+<div class="notice" id="status">JS1 wird eingerichtet. Anmeldung und persönliches Speichern werden als nächster Schritt verbunden.</div>
+<section class="grid" id="games">
+<article class="tile"><div class="emoji">🎮</div><h2>Spiele</h2><p>Deine Spielesammlung an einem Ort.</p></article>
+<article class="tile"><div class="emoji">🛍️</div><h2>Store</h2><p>Entdecke neue Spiele und Inhalte.</p></article>
+<article class="tile"><div class="emoji">🏆</div><h2>Trophäen</h2><p>Behalte deine Erfolge im Blick.</p></article>
+<article class="tile"><div class="emoji">👥</div><h2>Freunde</h2><p>Ein Bereich für deine Spielkontakte.</p></article>
+<article class="tile"><div class="emoji">⚙️</div><h2>Einstellungen</h2><p>Gestalte deine Jo Station.</p></article>
+<article class="tile"><div class="emoji">✨</div><h2>Premium</h2><p>Weitere Möglichkeiten für JS1.</p></article>
+</section></main><footer>JS1 · Jo Station 1 · NOVATECH</footer>
+<script>
+document.getElementById('account').addEventListener('click',()=>alert('Die Konto-Anmeldung wird gerade mit Supabase verbunden.'));
+</script></body></html>
